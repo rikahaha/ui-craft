@@ -30,3 +30,43 @@ jobs:
         run: |
           export NODE_PATH="$RUNNER_TEMP/uicraft-ts/node_modules"
           UICRAFT_TEST_TS=1 UICRAFT_TEST_BROWSER=1 python -m unittest discover -s tests -v
+  release:
+    needs: [core, integrations]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'rikahaha/ui-craft'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: public-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the reviewed changelog version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PYTHON'
+          import os
+          import pathlib
+          import re
+          import subprocess
+
+          changelog = pathlib.Path("CHANGELOG.md").read_text()
+          match = re.search(r"^## (v[0-9]+\.[0-9]+\.[0-9]+) — .+$", changelog, re.M)
+          if not match:
+              raise SystemExit("No stable release heading in CHANGELOG.md.")
+          version = match.group(1)
+          section = changelog[match.end():].split("\n## ", 1)[0].strip()
+          if not section:
+              raise SystemExit("Release notes must not be empty.")
+          if subprocess.run(["gh", "release", "view", version],
+                            capture_output=True).returncode == 0:
+              print(f"{version} already published; no changes.")
+              raise SystemExit(0)
+          notes = pathlib.Path(os.environ["RUNNER_TEMP"]) / "uicraft-release-notes.md"
+          notes.write_text(section + "\n")
+          subprocess.run(["gh", "release", "create", version,
+                          "--target", os.environ["GITHUB_SHA"],
+                          "--title", f"UICraft {version}",
+                          "--notes-file", str(notes)], check=True)
+          PYTHON

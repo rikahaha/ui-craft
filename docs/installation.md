@@ -16,8 +16,8 @@ instructions. Do not overwrite other rules. Explicitly ask the agent to use
 
 Try a Design task followed by Implement or Review. Private vault setup is
 optional; see [private-vault.md](private-vault.md). No network calls are made
-by the skill's resolver. Actual host compatibility and activation are not yet
-verified with live agent sessions.
+by the skill's resolver. Native Codex project discovery is verified for the version listed below;
+full model-driven activation and other hosts still require live verification.
 
 Update by replacing the installed skill with a known reviewed version; preserve
 local vault config outside the skill. Uninstall the skill directory and remove
@@ -41,3 +41,21 @@ The default query returns at most four compact candidate hints; use --detail PAT
 under the user's XDG cache directory (or ~/.cache), outside the app; do not
 commit them. Git projects (including nested roots) refresh changed source automatically and exclude ignored untracked files. For non-Git projects, use --changed PATH or --refresh when needed.
 No project dependency is installed. Quick tasks can skip the index entirely.
+
+## Verify your installation
+
+From your target project, ask the agent explicitly to use the skill
+and review a small UI change without editing. Confirm that it reads
+SKILL.md and only the relevant references, identifies existing components,
+and reports unavailable verification rather than inventing evidence.
+
+- Codex CLI 0.172.0-alpha.2: native discovery recognized the project-local
+  `.agents/skills/ui-craft/SKILL.md` as an enabled repository skill in an isolated
+  synthetic project. The installed indexer found the reusable Button component,
+  and the resolver correctly remained standalone without vault authorization.
+  End-to-end model invocation could not run in the release test environment
+  due to nested filesystem sandbox restrictions.
+- Claude Code and Cursor: the folder and adapter examples are provided,
+  but live installation and invocation have not been tested here.
+
+The portable installation regression runs in the standard test suite.

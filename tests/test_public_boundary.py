@@ -1,6 +1,11 @@
 from pathlib import Path
 import json
 import re
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -68,6 +73,33 @@ class RepositoryTests(unittest.TestCase):
                 relative = target.split("#", 1)[0]
                 self.assertTrue((path.parent / relative).exists(),
                                 f"{path.relative_to(ROOT)}: {target}")
+
+    def test_portable_project_installation(self):
+        with tempfile.TemporaryDirectory() as folder:
+            project = Path(folder)
+            installed = project / ".agents/skills/ui-craft"
+            shutil.copytree(SKILL, installed, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+            source = project / "components"
+            source.mkdir()
+            (source / "Button.tsx").write_text(
+                "export function Button() { return <button>Save</button>; }")
+            env = dict(os.environ, HOME=str(project), XDG_CACHE_HOME=str(project / ".cache"))
+            env.pop("UI_CRAFT_CONFIG", None)
+            env.pop("APPDATA", None)
+            env["USERPROFILE"] = str(project)
+
+            def run(script, args):
+                output = subprocess.check_output(
+                    [sys.executable, str(installed / "scripts" / script),
+                     "--project-root", str(project), *args],
+                    cwd=project, env=env, text=True)
+                return json.loads(output)
+
+            index = run("component_index.py", ["--query", "button"])
+            self.assertIn("components/Button.tsx", [item["path"] for item in index["matches"]])
+            context = run("resolve_context.py", ["--platform", "web", "--task", "review"])
+            self.assertEqual(context["status"], "standalone")
+            self.assertEqual(context["selected"], [])
 
     def test_json_documents_parse(self):
         for path in ROOT.rglob("*.json"):

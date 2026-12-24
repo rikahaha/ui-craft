@@ -99,8 +99,9 @@ relevant [workflow](skills/ui-craft/workflows/) and references.
 ## Project status
 
 UICraft is an early-stage project. Core workflows and local Python helpers
-are available; live skill activation across Codex, Claude Code, and Cursor
-has not been systematically verified. Optional TypeScript tracing, import
+are available. Native Codex project discovery and portable installation
+have been verified; full model-driven activation and other hosts still
+require live verification. See the [installation checks](docs/installation.md#verify-your-installation). Optional TypeScript tracing, import
 tools and MCP integration are experimental. The skill guides agent behavior;
 it does not enforce compliance or guarantee design quality.
 
