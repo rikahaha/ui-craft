@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "style",
+      "kind": "style",
+      "usage": "apply-style",
+      "tags": [
+        "reading"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "path": "tokens.json"
+    }
+  ]
+}

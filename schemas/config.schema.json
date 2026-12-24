@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "vaultRoot": {
+          "type": "string",
+          "minLength": 1
+        },
+        "projects": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$"
+              },
+              "allowVault": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "allowVault"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "limits": {
+          "type": "object",
+          "properties": {
+            "maxEntries": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "maxTextBytes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            "maxImageEntries": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "enabled"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "enabled": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "vaultRoot",
+          "projects"
+        ]
+      }
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": 2
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "vaultRoot": {
+          "type": "string",
+          "minLength": 1
+        },
+        "projects": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$"
+              },
+              "allowVault": {
+                "type": "boolean"
+              },
+              "profiles": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$"
+                },
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "style": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$"
+                    },
+                    "components": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$"
+                      },
+                      "maxItems": 8
+                    },
+                    "references": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$"
+                      },
+                      "maxItems": 8
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              "defaultProfile": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$"
+              },
+              "allowedPackages": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(@[a-z0-9][a-z0-9._-]*/)?[a-z0-9][a-z0-9._-]*$",
+                  "maxLength": 80
+                },
+                "maxItems": 32
+              }
+            },
+            "required": [
+              "id",
+              "allowVault"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "limits": {
+          "type": "object",
+          "properties": {
+            "maxEntries": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "maxTextBytes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            "maxImageEntries": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "libraries": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "provider": {
+                "const": "local"
+              },
+              "root": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "provider",
+              "root"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "enabled"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "enabled": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "projects"
+        ]
+      }
+    }
+  ]
+}

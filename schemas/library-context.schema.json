@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "status": {
+      "enum": [
+        "standalone",
+        "matched",
+        "empty",
+        "partial",
+        "error"
+      ]
+    },
+    "selected": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "const": "style"
+              },
+              "usage": {
+                "const": "apply-style"
+              },
+              "relativePath": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "usage",
+              "relativePath"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "const": "component"
+              },
+              "usage": {
+                "const": "import-only"
+              },
+              "module": {
+                "type": "string",
+                "pattern": "^(@[a-z0-9][a-z0-9._-]*/)?[a-z0-9][a-z0-9._-]*$",
+                "maxLength": 80
+              },
+              "export": {
+                "type": "string",
+                "pattern": "^[A-Za-z_$][A-Za-z0-9_$]{0,79}$"
+              },
+              "availability": {
+                "const": "unverified"
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "usage",
+              "module",
+              "export",
+              "availability"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "const": "reference"
+              },
+              "usage": {
+                "const": "inspiration-only"
+              },
+              "relativePath": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "usage",
+              "relativePath"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "maxItems": 20
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "content": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "status",
+    "selected",
+    "warnings"
+  ],
+  "additionalProperties": false
+}

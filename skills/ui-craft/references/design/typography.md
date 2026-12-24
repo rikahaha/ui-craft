@@ -1,0 +1,2 @@
+# Typography
+Define heading, body, label, caption and numeric roles. Use consistent weights, line height and readable measures; avoid excessive styles and decorative headings. Prefer existing fonts, system fallbacks or licensed assets. Test long labels, text scaling, numeric alignment, CJK line breaks and mixed-language content. Never use tiny or low-contrast text to hide information essential to a task.

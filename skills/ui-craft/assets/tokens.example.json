@@ -1,0 +1,11 @@
+{
+  "color": {
+    "surface": {"light": "#FFFFFF", "dark": "#161616"},
+    "textPrimary": {"light": "#202020", "dark": "#F5F5F5"},
+    "actionPrimary": {"light": "#2357A2", "dark": "#A8C7FA"},
+    "onActionPrimary": {"light": "#FFFFFF", "dark": "#142A4B"}
+  },
+  "spacing": {"xs": 4, "sm": 8, "md": 16, "lg": 24, "xl": 32},
+  "typography": {"body": {"size": 16, "lineHeight": 1.5}},
+  "motion": {"fastMs": 120, "normalMs": 220}
+}

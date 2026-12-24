@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "style",
+      "kind": "style",
+      "usage": "apply-style",
+      "tags": [
+        "reading"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "path": "tokens.json"
+    },
+    {
+      "id": "component",
+      "kind": "component",
+      "usage": "import-only",
+      "tags": [
+        "reading"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "module": "@team/ui",
+      "role": "button",
+      "export": "Button"
+    },
+    {
+      "id": "reference",
+      "kind": "reference",
+      "usage": "inspiration-only",
+      "tags": [
+        "reading"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "path": "reader.md"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Android guidelines
+Follow established Android and appropriate Material conventions, preserving app architecture. Use semantic text styles, scalable text, accessible navigation, system back behavior, adaptive layouts and light/dark theme roles. Test meaningful screen sizes, input methods, accessibility and state restoration. Verify current Android/Material API guidance for version-specific details.

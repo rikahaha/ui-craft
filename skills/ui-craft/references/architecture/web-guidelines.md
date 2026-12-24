@@ -1,0 +1,2 @@
+# Web guidelines
+Use semantic HTML, native controls, accessible states and the existing application architecture. Build with responsive CSS and preserve routes, data behavior and progressive usability where appropriate. Use licensed imagery, appropriate sizes and lazy loading when useful. Test navigation, forms, keyboard interactions, viewport layout and performance-sensitive assets. Verify current framework documentation for version-specific behavior.

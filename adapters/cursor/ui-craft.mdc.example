@@ -1,0 +1,14 @@
+---
+description: Apply UICraft to user-facing UI work.
+alwaysApply: true
+---
+
+## UI development
+
+Use the installed ui-craft skill for UI work; skip unrelated tasks.
+Choose Quick, Standard or Deep by scope. Inspect affected components, tokens,
+locales and themes before creating code; reuse or compose first. Query the
+component index only when local discovery is insufficient. Load only relevant
+references and use private context only with explicit local opt-in. Preserve
+existing behavior, verify relevant renders and report unavailable checks.
+If automatic discovery fails, locate the installed SKILL.md directly.

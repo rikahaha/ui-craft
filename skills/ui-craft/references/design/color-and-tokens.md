@@ -1,0 +1,2 @@
+# Color and tokens
+Use semantic roles for surfaces, primary/secondary text, actions, borders, focus and status. Map roles to light/dark theme values; separate primitive colors from semantic tokens. Do not rely on color alone for status or selection. Check actual foreground/background combinations for contrast and interactive states. Use existing brand tokens when possible. The example tokens are illustrative, not a prescribed palette.

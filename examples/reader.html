@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field notes</title>
+<style>
+body { background:var(--background);color:var(--text);font:1.125rem/1.6 system-ui;overflow-wrap:anywhere;margin:0 }
+main { max-width:32rem;margin:10vh auto;padding:min(1.6rem,6vw) }
+header { display:flex;flex-wrap:wrap;gap:.5em;justify-content:space-between;font-size:.8rem;letter-spacing:.12em }
+h1 { font:normal clamp(2.2rem,7vw,3.5rem)/1.1 Georgia,serif; margin:2rem 0 1rem }
+progress { accent-color:var(--accent);width:100%;height:6px }
+button { box-sizing:border-box;max-inline-size:100%;min-block-size:2.75rem;
+  white-space:normal;overflow-wrap:anywhere;font:inherit;color:white;border:none;background:var(--accent);padding:.6rem min(1.4rem,6vw);border-radius:var(--radius);margin-top:1rem }
+</style>
+<main>
+<header>FIELD NOTES <output>1 / 8</output></header>
+<progress aria-label="Reading progress" max="8" value="1"></progress>
+<h1>The morning tide</h1>
+<p>At low tide, the path to the lighthouse appears. Follow the line of dark stones past the old harbor wall.</p>
+<button type="button">Next passage →</button>
+</main>
+<script>
+function applyTheme(tokens) {
+  for (const key of ['background','text','accent','radius'])
+    document.documentElement.style.setProperty('--'+key,tokens[key]);
+}
+applyTheme({background:'#fff',text:'#222',accent:'#333',radius:'6px'});
+const bar=document.querySelector('progress');
+document.querySelector('button').onclick=()=>{
+  bar.value=bar.value%8+1;
+  document.querySelector('output').value=bar.value+' / 8';
+};
+</script></html>

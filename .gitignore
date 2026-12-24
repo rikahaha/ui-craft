@@ -1,0 +1,11 @@
+.ui-craft.local.json
+.ui-craft/
+.ui-craft-private/
+reference-vault/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/

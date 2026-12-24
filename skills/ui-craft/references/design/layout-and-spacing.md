@@ -1,0 +1,2 @@
+# Layout and spacing
+Establish alignment, grouping, density and a consistent spacing rhythm based on content. Use a content-width constraint when it improves reading. Put labels near controls and evidence near claims. Prefer a direct list, table or section over redundant card containers. Stress test real content length, empty states and narrow widths. Avoid arbitrary decorative dividers and badges.

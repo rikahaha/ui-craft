@@ -1,0 +1,2 @@
+# Apple platforms
+Respect applicable Apple Human Interface Guidelines and the app's existing SwiftUI/UIKit architecture. Favor familiar navigation, system text styles, Dynamic Type, VoiceOver labels, safe areas and system feedback. Consider light/dark appearance, keyboard, orientation and platform accessibility settings. Verify platform-specific API and design details against current official documentation before use.
